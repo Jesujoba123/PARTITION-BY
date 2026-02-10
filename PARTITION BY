@@ -1,0 +1,20 @@
+/*Today's Topic: Partition By  
+  */
+
+  SELECT *
+  FROM EmployeeDemographic
+
+  SELECT *
+  FROM EmployeeSalary
+
+  SELECT FirstName, LatName, Gender, Salary
+  , COUNT(Gender) OVER (PARTITION BY Gender) AS TotalGender 
+  FROM EmployeeDemographics.dbo.EmployeeDemographic demo
+  JOIN EmployeeDemographics.dbo.EmployeeSalary sal
+  ON demo.EmployeeID = sal.EmployeeID
+
+  SELECT FirstName, LatName, Gender, Salary 
+  FROM EmployeeDemographics.dbo.EmployeeDemographic demo
+  JOIN EmployeeDemographics.dbo.EmployeeSalary sal
+  ON demo.EmployeeID = sal.EmployeeID
+  GROUP BY FirstName, LatName, Gender, Salary 
